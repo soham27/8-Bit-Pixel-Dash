@@ -1,0 +1,152 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1d2f45;
+  background: #6fd3ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, #6fd3ff 0%, #a4edff 58%, #f7e070 58%, #deaa43 100%);
+}
+
+.game-shell {
+  position: relative;
+  width: min(100vw, 1120px);
+  padding: 16px;
+}
+
+canvas {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border: 6px solid #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 22px 70px rgba(29, 47, 69, 0.25);
+  background: #72d9ff;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.hud {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  right: 28px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  pointer-events: none;
+}
+
+.hud div,
+.help,
+.tap-button {
+  border: 3px solid #ffffff;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 7px 0 rgba(29, 47, 69, 0.2);
+}
+
+.hud div {
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+.label {
+  display: block;
+  color: #386274;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: clamp(1rem, 2vw, 1.6rem);
+  line-height: 1.05;
+}
+
+.help {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  color: #25495d;
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+kbd {
+  min-width: 30px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: #1d2f45;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.78rem;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.24);
+}
+
+.tap-button {
+  display: none;
+}
+
+@media (max-width: 720px), (pointer: coarse) {
+  body {
+    overflow: auto;
+  }
+
+  .game-shell {
+    padding: 8px;
+  }
+
+  .hud {
+    top: 18px;
+    left: 18px;
+    right: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hud div {
+    padding: 6px 8px;
+  }
+
+  .help {
+    display: none;
+  }
+
+  .tap-button {
+    position: fixed;
+    left: 18px;
+    right: 18px;
+    bottom: 14px;
+    display: block;
+    height: 62px;
+    border-radius: 6px;
+    color: #1d2f45;
+    font: 950 1rem/1 inherit;
+  }
+}

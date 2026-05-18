@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>8-Bit Pixel Dash</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="game" width="960" height="540" aria-label="8-Bit Pixel Dash game"></canvas>
+      <div class="hud">
+        <div>
+          <span class="label">Score</span>
+          <strong id="score">0</strong>
+        </div>
+        <div>
+          <span class="label">Coins</span>
+          <strong id="coins">0</strong>
+        </div>
+        <div>
+          <span class="label">Perk</span>
+          <strong id="perk">None</strong>
+        </div>
+        <div>
+          <span class="label">Best</span>
+          <strong id="best">0</strong>
+        </div>
+      </div>
+      <div class="help">
+        <span>Flap</span>
+        <kbd>Space</kbd>
+        <span>or click/tap</span>
+        <span>Restart</span>
+        <kbd>R</kbd>
+      </div>
+      <button id="tapBtn" class="tap-button" type="button" aria-label="Flap">FLAP</button>
+    </main>
+    <script src="game.js"></script>
+  </body>
+</html>
